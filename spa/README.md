@@ -22,4 +22,8 @@
     - Available shorthands:
       - `npm run prodproxy`
       - `npm run x`
-  - See [docs](https://rooseveltframework.org/docs/latest/configuration/#commandlineusage) for more information about configuring and running the app.
+  - See [docs](https://rooseveltframework.org/docs/latest/config-cli/#command-line-usage) for more information about configuring and running the app.
+
+## Editor support
+
+- This app's templates are written in [Teddy](https://rooseveltframework.org/docs/teddy/latest). For syntax highlighting in Visual Studio Code, install the [Teddy extension](https://marketplace.visualstudio.com/items?itemName=RooseveltFrameworkTeam.vscode-teddy). VS Code will offer to install it when you open this folder.
