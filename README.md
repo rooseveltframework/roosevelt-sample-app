@@ -4,6 +4,7 @@ This repo contains the default output for the latest version of the [mkroosevelt
 
 Upgrading the sample app from old versions to new versions:
 
+- Upgrading from [0.34.1 to 0.34.4](https://github.com/rooseveltframework/roosevelt-sample-app/commit/d6f48075b7e254947497385ded5357832f7c1e8b).
 - Upgrading from [0.33.2 to 0.34.1](https://github.com/rooseveltframework/roosevelt-sample-app/commit/d76b9b863ac6afab87bd6db468660b34c255b94e).
 - Upgrading from [0.31.7 to 0.33.2](https://github.com/rooseveltframework/roosevelt-sample-app/commit/8852a296dd3e7a6be97ea7828043c8b85368acd3).
 - Upgrading from [0.30.5 to 0.31.7](https://github.com/rooseveltframework/roosevelt-sample-app/commit/d2fd19cdaa0a2c27324df47fdb5e4c20dd844099).
