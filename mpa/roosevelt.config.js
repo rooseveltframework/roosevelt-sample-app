@@ -14,7 +14,7 @@ module.exports = {
   },
   https: {
     enable: true,
-    port: 28379,
+    port: 18216,
     options: {
       cert: 'cert.pem',
       key: 'key.pem'
