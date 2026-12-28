@@ -18,7 +18,7 @@
     "check-if-css-is-disabled": "~2.1.0",
     "esbuild": "~0.28.0",
     "express": "~5.3.0",
-    "roosevelt": "~0.34.0",
+    "roosevelt": "~0.34.11",
     "sass": "~1.109.0",
     "teddy": "~2.3.0"
   },
@@ -42,8 +42,8 @@
     "build": "node test-server.js --build --production-mode",
     "build-dev": "node test-server.js --build --development-mode",
     "lint": "npm run standard && npm run stylelint",
-    "standard": "./node_modules/.bin/standard",
-    "stylelint": "./node_modules/.bin/stylelint \"statics/css/**/*.scss\"",
+    "standard": "standard",
+    "stylelint": "stylelint \"statics/css/**/*.scss\"",
     "start": "node test-server.js --production-mode",
     "test": "npm run lint"
   }

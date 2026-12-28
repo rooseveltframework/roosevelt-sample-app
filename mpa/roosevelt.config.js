@@ -1,11 +1,7 @@
-// roosevelt reads this file for its configuration
-//
-// it is javascript rather than json so that it can hold comments, real numbers and booleans, and code
-//
-// see https://rooseveltframework.org/docs/latest/configuration for what can go in here
+// roosevelt's configuration. see https://rooseveltframework.org/docs/latest/configuration for what can go in here
 
-// a ref is for a value that depends on a param roosevelt works out for itself, such as where the public folder ends up
-const rooseveltConfig = require('roosevelt/config')
+// a ref is a value that depends on another param, such as the location of the public folder
+const { ref } = require('roosevelt/config')
 
 module.exports = {
   makeBuildArtifacts: true,
@@ -14,32 +10,31 @@ module.exports = {
   },
   https: {
     enable: true,
-    port: 18216,
+    port: 25539,
     options: {
       cert: 'cert.pem',
       key: 'key.pem'
     }
   },
-  secretsPath: 'secrets',
   favicon: 'images/favicon.ico',
-  modelsPath: 'mvc/models',
-  viewsPath: 'mvc/views',
-  controllersPath: 'mvc/controllers',
   viewEngine: [
-    'html:teddy'
+    'html: teddy'
   ],
+  helmet: {
+    contentSecurityPolicy: {
+      directives: {
+        'script-src': ["'self'", "'unsafe-inline'"], // which scripts can run: the app's own files and inline ones
+        'form-action': null // where forms can lead: any site
+      }
+    }
+  },
   css: {
-    sourcePath: 'css',
     compiler: {
       enable: true,
-      module: 'sass',
-      options: {}
-    },
-    output: 'css',
-    versionFile: null
+      module: 'sass'
+    }
   },
   js: {
-    sourcePath: 'js',
     bundler: {
       enable: true,
       module: 'esbuild'
@@ -48,14 +43,14 @@ module.exports = {
       {
         config: {
           entryPoints: [
-            rooseveltConfig.ref(params => `${params.js.sourcePath}/main.js`)
+            ref(params => `${params.js.sourcePath}/main.js`)
           ],
           bundle: true,
-          outfile: rooseveltConfig.ref(params => `${params.publicFolder}/js/main.js`),
+          outfile: ref(params => `${params.publicFolder}/js/main.js`),
           nodePaths: [
-            rooseveltConfig.ref(params => `${params.js.sourcePath}`),
-            rooseveltConfig.ref(params => `${params.buildFolder}/js`),
-            rooseveltConfig.ref(params => `${params.appDir}`)
+            ref(params => params.js.sourcePath),
+            ref(params => `${params.buildFolder}/js`),
+            ref(params => params.appDir)
           ]
         }
       }
@@ -63,8 +58,8 @@ module.exports = {
   },
   symlinks: [
     {
-      source: rooseveltConfig.ref(params => `${params.staticsRoot}/images`),
-      dest: rooseveltConfig.ref(params => `${params.publicFolder}/images`)
+      source: ref(params => `${params.staticsRoot}/images`),
+      dest: ref(params => `${params.publicFolder}/images`)
     }
   ]
 }

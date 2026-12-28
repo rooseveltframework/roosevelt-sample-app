@@ -1,4 +1,4 @@
-// roosevelt-blocklist (this comment prevents a frontend counterpart to this model from being generated, since it reads things that only exist on the server)
+// roosevelt-blocklist (this comment prevents a frontend version of this model from being generated)
 module.exports = async (req, res) => {
   const model = await require('models/global')(req, res)
   model.server = {
